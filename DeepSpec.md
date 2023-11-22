@@ -107,13 +107,39 @@ if not power_switch.is_on(Socket_spec.Cover):
 
 * example of interaction with DeepSpec camera API
 
+
+### get_status()
+get status of DeepSpec
 ``` 
 from mast.DeepSpec.api import DSApi
 ds = DSApi() 
 st= ds.get_status()
 print(st) #print details on DeepSpec status, e.g., status of 4 detectors, switch etc. 
+``` 
 
+
+### initialize()
+initialize DeepSpec, i.e., bring slit to position, warm up cameras
+``` 
+from mast.DeepSpec.api import DSApi
+ds = DSApi() 
 ds.initialize() # bring slit to position, warm up cameras
-ds.
+``` 
+
+
+### expose()
+expose on target
+``` 
+from mast.DeepSpec.api import DSApi
+ds = DSApi()
+st = ds.status()
+if not st.ready:
+    ds.initialize()
+obs_ds = ds.expose() 
+hdul = obs_ds.to_fits()
+hdul.header #containing info about exposure in this band
+hdul.save(path) #this exposure can be saved as a FITS file with 4 extensions, one for each band
+``` 
+
 
 
