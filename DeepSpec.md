@@ -24,7 +24,7 @@ cool detector
 ``` 
 from mast.DeepSpec.api import CamApi
 c = CamApi(id = 1)  
-c.cool_down()
+c.cool_down(T = -70)
 ``` 
 
 ### c.warm_up()
