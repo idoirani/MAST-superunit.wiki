@@ -3,9 +3,11 @@
 This section details the requirements for the HighSpec spectrograph software implementation.
 
 ## Hardware connections
+detector: 
 * USB 3.0 connection to computer 
 * power supplier connected to socket 
-
+Grating stage:
+* fill out
 
 
 ## Camera Api functionality
@@ -59,9 +61,27 @@ c.set_binning([2,2])
 set readout speed to 50 kHz|250 kHz|1 MHz|3 MHz
 
 ``` 
-from mast.HighSpec.api import CamApi
-c = CamApi(id = 1)  
-c.set_readout_mode('50 kHz') 50 kHz|250 kHz|1 MHz|3 MHz
+from mast.HighSpec.api import GratApi
+g = GratApi()  
+g.set_pos('')
+``` 
+
+## GratApi functionality
+
+* example of interaction with HighSpec Grating API
+
+``` 
+from mast.HighSpec.api import GratAPI
+g = GratAPI() 
+st = g.get_status()
+print(st) #print details on grating stage position, power etc.
+```
+### g.set_pos
+go to preset position position for various gratings
+``` 
+from mast.HighSpec.api import GratApi
+g = GratApi()  
+g.set_pos('Halpha') 
 ``` 
 
 ## Power
