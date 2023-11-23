@@ -18,5 +18,5 @@ if not e.is_cond(freq = 0.1):
 
 ```  
 
-the EnvApi should accept various environment types, e.g., `type = wind`, `type = clouds`, `type = humidity, `type = temperature`, `type = time`, `type = light` etc. 
+the EnvApi should accept various environment types, e.g., `type = wind`, `type = clouds`, `type = humidity`, `type = temperature`, `type = time`, `type = light` etc. 
 
