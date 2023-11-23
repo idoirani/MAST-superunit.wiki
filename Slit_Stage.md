@@ -39,3 +39,50 @@ sl.set_pos(x = 50) #x is position along slit in fractional distance
 
 
 
+## Power
+### power.is_on
+Gets a power socket's state.
+
+``` 
+from mast.api.power import Socket_spec, PowerApi_spec
+from mast.api import ApiException
+
+power_switch = PowerApi_spec(id = ##)
+try:
+  onoff = power_switch.is_on(Socket_spec.Cover)
+except ApiException as e:
+  reportError(e)
+
+``` 
+
+### power.turn_on
+Turns ON a power socket
+``` 
+from mast.api.power import Socket_spec, PowerApi_spec
+from mast.api import ApiException
+
+power_switch = PowerApi_spec(id = ##1)
+if not power_switch.is_on(Socket_spec.Cover):
+  try:
+    power_switch.turn_on(Socket_spec.Cover)
+  except ApiException as e:
+    reportError(e)
+``` 
+
+### power.turn_off
+Turns OFF a power socket
+``` 
+from mast.api.power import Socket_spec, PowerApi_spec
+from mast.api import ApiException
+
+power_switch = PowerApi_spec(id = ##)
+if not power_switch.is_on(Socket_spec.Cover):
+  try:
+    power_switch.turn_on(Socket_spec.Cover)
+  except ApiException as e:
+    reportError(e)
+``` 
+
+
+
+
