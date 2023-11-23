@@ -2,6 +2,12 @@
 
 This section details the requirements for the DeepSpec spectrograph software implementation.
 
+## Hardware connections
+* Ethernet connection to computer 
+* power supplier connected to socket 
+
+
+
 ## Camera Api functionality
 
 * example of interaction with DeepSpec camera API
