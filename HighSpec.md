@@ -57,14 +57,24 @@ from mast.HighSpec.api import CamApi
 c = CamApi(id = 1)  
 c.set_binning([2,2])
 ``` 
-### c.set_readout_mode
+### c.set_readout_speed()
 set readout speed to 50 kHz|250 kHz|1 MHz|3 MHz
+``` 
+set_readout_speed = c.set_readout_speed('50 kHz')
+if not set_readout_speed:
+     raise Exception('Setting readout speed failed')
+``` 
+### c.set_readout_mode()
+toggle electron multiplying capabilities of the EMCCD detector, to be chosen by user in observing plan.  
+``` 
+set_readout_mode = c.set_readout_mode ('EM')
+if not set_readout_mode :
+     raise Exception('Setting readout mode failed')
+if set_readout_mode :
+     print('Succesfully set readout mode to electron multiplying')
+``` 
 
-``` 
-from mast.HighSpec.api import GratApi
-g = GratApi()  
-g.set_pos('')
-``` 
+
 
 ## GratApi functionality
 
@@ -129,13 +139,13 @@ if not power_switch.is_on(Socket_spec.Cover):
 ``` 
 
 
-## DeepSpec Api functionality
+## HighSpec Api functionality
 
-* example of interaction with DeepSpec camera API
+* example of interaction with HighSpeccamera API
 
 
 ### get_status()
-get status of DeepSpec
+get status of HighSpec
 ``` 
 from mast.HighSpec.api import HSApi
 hs = HSApi() 
